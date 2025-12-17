@@ -1,0 +1,51 @@
+
+riscv.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	10000293          	li	t0,256
+   4:	11000213          	li	tp,272
+   8:	00600093          	li	ra,6
+
+0000000c <botao_pressionado>:
+   c:	10400113          	li	sp,260
+  10:	12000193          	li	gp,288
+  14:	00000393          	li	t2,0
+  18:	00008313          	mv	t1,ra
+
+0000001c <inverter_numero>:
+  1c:	00030c63          	beqz	t1,34 <comparar>
+  20:	00139393          	slli	t2,t2,0x1
+  24:	00137413          	andi	s0,t1,1
+  28:	0083e3b3          	or	t2,t2,s0
+  2c:	00135313          	srli	t1,t1,0x1
+  30:	fedff06f          	j	1c <inverter_numero>
+
+00000034 <comparar>:
+  34:	00708463          	beq	ra,t2,3c <eh_palindromo>
+  38:	00c0006f          	j	44 <nao_palindromo>
+
+0000003c <eh_palindromo>:
+  3c:	00100593          	li	a1,1
+  40:	00c0006f          	j	4c <exit>
+
+00000044 <nao_palindromo>:
+  44:	00000593          	li	a1,0
+  48:	0040006f          	j	4c <exit>
+
+Disassembly of section .riscv.attributes:
+
+00000000 <.riscv.attributes>:
+   0:	1941                	.insn	2, 0x1941
+   2:	0000                	.insn	2, 0x
+   4:	7200                	.insn	2, 0x7200
+   6:	7369                	.insn	2, 0x7369
+   8:	01007663          	bgeu	zero,a6,14 <botao_pressionado+0x8>
+   c:	0000000f          	fence	unknown,unknown
+  10:	7205                	.insn	2, 0x7205
+  12:	3376                	.insn	2, 0x3376
+  14:	6932                	.insn	2, 0x6932
+  16:	7032                	.insn	2, 0x7032
+  18:	0031                	.insn	2, 0x0031
